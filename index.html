@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gửi Mỹ Ngọc 9/3 ❤️ - From Lộc Shadow</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        cursive: ['"Dancing Script"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 2.5s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pop-in': 'popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+                            '50%': { transform: 'scale(1.04)', opacity: '0.9' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.6) rotate(-15deg)' },
+                            '100%': { opacity: '1', transform: 'scale(1) rotate(0deg)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            transition: background 1.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.8s ease;
+        }
+
+        /* Theme Đêm Sao */
+        body.theme-dark {
+            background: radial-gradient(circle at top, #1e132c 0%, #110b1d 55%, #090610 100%);
+            color: #f8fafc;
+        }
+
+        /* Theme Sáng Hồng Phấn */
+        body.theme-light {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe3ec 45%, #ffd6e0 100%);
+            color: #33272a;
+        }
+
+        /* Card Kính Mờ Giai Đoạn 1 */
+        .dark-glass-card {
+            background: rgba(25, 16, 38, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(244, 114, 182, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 40px rgba(236, 72, 153, 0.15);
+        }
+
+        /* Card Giấy Thư Giai Đoạn 2 */
+        .letter-paper-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(251, 113, 133, 0.35);
+            box-shadow:
+                0 25px 60px -15px rgba(225, 29, 72, 0.18),
+                0 0 0 8px rgba(255, 255, 255, 0.4),
+                inset 0 0 80px rgba(255, 228, 230, 0.3);
+        }
+
+        /* Vân Giấy Kẻ Ngang Tinh Tế */
+        .paper-texture {
+            background-color: #fffafa;
+            background-image:
+                linear-gradient(rgba(244, 63, 94, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(244, 63, 94, 0.03) 1px, transparent 1px);
+            background-size: 100% 2.1rem, 2.1rem 100%;
+            line-height: 2.1rem;
+        }
+
+        #bgCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .game-item {
+            position: absolute;
+            cursor: pointer;
+            filter: drop-shadow(0 0 12px rgba(244, 114, 182, 0.75));
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            touch-action: manipulation;
+            animation: floatItem 2s ease-in-out infinite;
+        }
+
+        .game-item:hover {
+            transform: scale(1.18);
+        }
+
+        .game-item:active {
+            transform: scale(0.8);
+        }
+
+        @keyframes floatItem {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(-4deg);
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(4deg);
+            }
+        }
+
+        .cursor-blink::after {
+            content: '✒️';
+            font-size: 0.95em;
+            margin-left: 2px;
+            animation: penWrite 0.6s infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes penWrite {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-3px) rotate(-12deg);
+                opacity: 0.7;
+            }
+        }
+
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #fb7185, #e11d48 65%, #9f1239 100%);
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+        }
+
+        .music-wave span {
+            display: inline-block;
+            width: 2.5px;
+            height: 10px;
+            background-color: currentColor;
+            border-radius: 2px;
+            animation: waveBounce 0.9s ease-in-out infinite;
+        }
+
+        .music-wave span:nth-child(2) {
+            animation-delay: 0.2s;
+            height: 14px;
+        }
+
+        .music-wave span:nth-child(3) {
+            animation-delay: 0.4s;
+            height: 8px;
+        }
+
+        .music-wave.paused span {
+            animation: none;
+            height: 4px;
+            opacity: 0.5;
+        }
+
+        @keyframes waveBounce {
+
+            0%,
+            100% {
+                transform: scaleY(0.5);
+            }
+
+            50% {
+                transform: scaleY(1.2);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(244, 114, 182, 0.45);
+            border-radius: 99px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(225, 29, 72, 0.7);
+        }
+
+        /* Hiệu ứng nút chính lấp lánh */
+        .btn-shimmer {
+            background-size: 200% auto;
+            animation: shimmer 2.5s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="theme-dark min-h-screen flex items-center justify-center p-4 md:p-6 font-sans relative overflow-x-hidden">
+
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- MÀN HÌNH CHÀO -->
+    <div id="introSplash"
+        class="fixed inset-0 z-[60] flex flex-col items-center justify-center p-6 text-center bg-[#090610] transition-opacity duration-1000">
+        <div class="relative mb-6">
+            <div class="text-6xl md:text-7xl animate-float drop-shadow-[0_0_25px_rgba(244,114,182,0.7)]">💌</div>
+            <span class="absolute -top-2 -right-3 text-xl animate-pulse">✨</span>
+            <span class="absolute -bottom-1 -left-3 text-lg animate-pulse">🌸</span>
+        </div>
+        <p class="text-[11px] md:text-xs font-bold tracking-[0.28em] text-pink-400 uppercase mb-2 animate-fade-in-up">
+            THƯ TÌNH THẦM KÍN</p>
+        <h1
+            class="font-cursive text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-rose-300 to-purple-200 mb-8 drop-shadow-sm animate-fade-in-up">
+            Gửi em đấy Mỹ Ngọc ơi</h1>
+        <div class="w-56 md:w-64 bg-white/10 rounded-full h-1.5 overflow-hidden mb-3 p-[1px]">
+            <div id="introProgressBar"
+                class="bg-gradient-to-r from-rose-400 via-pink-500 to-purple-400 h-full rounded-full transition-all ease-linear"
+                style="width: 0%; transition-duration: 2900ms;"></div>
+        </div>
+        <p class="text-xs md:text-sm text-pink-200/80 font-medium tracking-wide animate-pulse">Đang mở thư ...</p>
+    </div>
+
+    <!-- NÚT ÂM THANH -->
+    <button id="soundBtn" onclick="toggleSound()" title="Bật/Tắt nhạc nền"
+        class="fixed top-4 right-4 z-50 px-3.5 h-10 rounded-full bg-white/10 backdrop-blur-md border border-pink-400/40 text-pink-300 flex items-center justify-center gap-2 text-xs font-medium shadow-lg hover:scale-105 active:scale-95 transition-all">
+        <span id="soundIcon">🔊</span>
+        <div id="musicWave" class="music-wave paused flex items-center gap-[2px]">
+            <span></span><span></span><span></span></div>
+    </button>
+
+    <!-- KHUNG CHÍNH -->
+    <main id="mainContainer"
+        class="w-full max-w-xl dark-glass-card rounded-[2rem] p-6 md:p-9 relative z-10 my-auto transition-all duration-1000">
+
+        <!-- GIAI ĐOẠN 1: MINI GAME -->
+        <div id="stageGame" class="block">
+            <div class="text-center mb-6">
+                <div
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1 bg-pink-500/15 border border-pink-400/30 rounded-full text-xs font-medium tracking-wide text-pink-300 mb-3">
+                    <span>✨</span> Dành riêng cho Mỹ Ngọc • Lớp 9/3
+                </div>
+                <h1
+                    class="font-serif text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-rose-300 to-purple-200 leading-snug mb-2">
+                    Mật Mã Mở Lá Thư Bí Mật</h1>
+                <p class="text-xs md:text-sm text-slate-300/90 font-normal max-w-md mx-auto leading-relaxed">Chạm nhẹ để
+                    thu thập đủ <span class="text-pink-300 font-semibold">5 mảnh ghép yêu thương</span> mở phong thư từ
+                    góc bàn Lộc Shadow nhé!</p>
+            </div>
+
+            <div
+                class="relative w-full h-64 md:h-72 bg-gradient-to-b from-[#160d24]/90 to-[#0e0718]/95 rounded-2xl overflow-hidden border border-pink-400/25 shadow-inner">
+                <div
+                    class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between bg-white/5 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 z-20">
+                    <span class="text-xs font-medium text-pink-200 flex items-center gap-1.5"><span>💌</span> Nhịp tim
+                        mở khóa</span>
+                    <div class="w-1/2 bg-white/10 rounded-full h-2 overflow-hidden">
+                        <div id="gameProgressBar"
+                            class="bg-gradient-to-r from-rose-400 via-pink-500 to-purple-400 h-full rounded-full transition-all duration-500 ease-out"
+                            style="width: 0%"></div>
+                    </div>
+                    <span id="scoreText" class="text-xs font-semibold text-pink-300">0 / 5</span>
+                </div>
+                <div id="gamePlayArea" class="w-full h-full relative cursor-pointer"></div>
+                <div id="gameOverlay"
+                    class="absolute inset-0 bg-[#12091e]/85 backdrop-blur-md z-30 flex flex-col items-center justify-center p-5 text-center">
+                    <div class="text-5xl mb-3 animate-float drop-shadow-[0_0_15px_rgba(244,114,182,0.6)]">💌</div>
+                    <h2 class="font-serif text-lg md:text-xl font-semibold text-pink-100 mb-1.5">Cậu có một lá thư chưa
+                        mở...</h2>
+                    <p class="text-xs text-slate-300/80 mb-5 max-w-xs leading-relaxed">Chạm vào những trái tim và chìa
+                        khóa đang bay lên để mở niêm phong nhé!</p>
+                    <button onclick="startGame()"
+                        class="px-7 py-3 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500 text-white font-medium text-sm rounded-full shadow-lg shadow-pink-500/30 border border-pink-300/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                        <span>Mở Niêm Phong Thư</span><span>✨</span>
+                    </button>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <button onclick="unlockLetterDirectly()"
+                    class="text-xs text-slate-400/80 hover:text-pink-300 transition-colors">Hoặc mở thư đọc ngay lập tức
+                    →</button>
+            </div>
+        </div>
+
+        <!-- GIAI ĐOẠN 2: LÁ THƯ -->
+        <div id="stageLetter" class="hidden">
+            <div class="text-center mb-5 relative">
+                <div
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1 bg-rose-100/80 border border-rose-200 rounded-full text-xs font-semibold text-rose-600 mb-2">
+                    <span>🌸</span> Kỷ Niệm Thanh Xuân 9/3
+                </div>
+                <h2 class="font-cursive text-4xl md:text-5xl font-bold text-rose-600 drop-shadow-sm mb-1">Gửi Mỹ Ngọc
+                    9/3 ❤️</h2>
+                <p class="text-xs md:text-sm text-rose-900/60 italic font-medium">"Từ bàn đầu dãy cạnh cửa sổ... gửi đến
+                    bàn cuối dãy cạnh cửa lớp"</p>
+            </div>
+
+            <div
+                class="paper-texture border border-rose-200/80 rounded-2xl p-5 md:p-7 shadow-inner relative overflow-hidden">
+                <button id="skipTypeBtn" onclick="finishTypewriterImmediately()"
+                    class="absolute top-3 right-3 z-20 text-[11px] px-2.5 py-1 rounded-full bg-rose-100/90 text-rose-600 hover:bg-rose-200 transition-colors font-medium">Hiện
+                    hết chữ ⏩</button>
+
+                <div id="letterScrollBox"
+                    class="min-h-[250px] max-h-[320px] md:max-h-[380px] overflow-y-auto pr-2 text-slate-800 font-normal text-[15.5px] md:text-[16.5px] whitespace-pre-line">
+                    <span id="typedText"></span><span id="typedCursor" class="cursor-blink"></span>
+                </div>
+
+                <div id="surpriseBanner"
+                    class="hidden mt-4 p-3 rounded-xl bg-gradient-to-r from-rose-50 via-pink-100/80 to-rose-50 border border-rose-200 text-center animate-fade-in-up">
+                    <div class="flex items-center justify-center gap-2 text-rose-600 font-semibold text-xs md:text-sm">
+                        <span class="text-lg">✨</span>
+                        <span>Chúc Mỹ Ngọc luôn rạng rỡ & tự tin chinh phục kỳ thi lớp 9 nhé!</span>
+                        <span class="text-lg">🌸</span>
+                    </div>
+                </div>
+
+                <div id="waxSealBadge"
+                    class="hidden absolute bottom-4 right-5 w-12 h-12 rounded-full wax-seal flex items-center justify-center text-white font-serif font-bold text-xs border-2 border-rose-200/60 shadow-md animate-pop-in pointer-events-none">
+                    9/3 ❤️</div>
+            </div>
+
+            <!-- Hộp thông điệp chân thành (8 câu) -->
+            <div id="sincereMessageBox"
+                class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-rose-50 via-pink-50 to-rose-50 border border-rose-300/80 shadow-sm text-center transition-all duration-300">
+                <div
+                    class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-rose-500 mb-1">
+                    <span>💌</span> Lời nhắn thật lòng (<span id="sincereMsgCount">1</span>/8)
+                </div>
+                <p id="sincereMessageText" class="text-xs md:text-sm text-slate-700 italic font-medium leading-relaxed">
+                </p>
+            </div>
+
+            <div id="letterActions"
+                class="hidden mt-5 flex-col sm:flex-row items-center justify-center gap-3.5 relative min-h-[56px] animate-fade-in-up">
+                <button id="btnAgree" onclick="handleAgree()"
+                    class="btn-shimmer w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold text-sm md:text-base rounded-full shadow-lg shadow-rose-400/40 transform hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 animate-pulse-soft">
+                    <span>Tớ Đồng Ý Nè! ❤️</span>
+                </button>
+                <button id="btnDodge" onclick="handleThinkMore()"
+                    class="w-full sm:w-auto px-5 py-3 bg-white/90 hover:bg-rose-50 text-slate-600 font-medium text-xs md:text-sm rounded-full border border-rose-200 transition-all duration-300 shadow-sm z-30">
+                    Để tớ suy nghĩ chút... 🙈
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL THÀNH CÔNG -->
+    <div id="successModal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-rose-950/50 backdrop-blur-md transition-opacity">
+        <div
+            class="bg-white/95 max-w-md w-full rounded-[2rem] p-7 md:p-8 text-center border-2 border-rose-200 shadow-2xl animate-pop-in relative overflow-hidden">
+            <div class="text-5xl md:text-6xl mb-3 animate-float">💖🌸✨</div>
+            <h3 class="font-cursive text-4xl font-bold text-rose-600 mb-2">Cảm Ơn Mỹ Ngọc!</h3>
+            <p class="text-sm md:text-base text-slate-700 font-normal mb-5 leading-relaxed">
+                Từ hôm nay, dù là giờ học sáng hay buổi chiều thể dục, Lộc sẽ luôn ở bên cạnh cổ vũ, cùng Mỹ Ngọc vượt
+                qua mọi bài kiểm tra và cùng nhau đỗ vào ngôi trường cấp 3 mơ ước nhé! 🏫📚
+            </p>
+            <div
+                class="p-3.5 bg-gradient-to-r from-rose-50 to-pink-50 border border-rose-200/80 rounded-2xl text-xs font-semibold text-rose-700 mb-6">
+                "Thanh xuân lớp 9/3 thật đẹp vì có nụ cười và dáng chạy của cậu!" 🌟
+            </div>
+            <button onclick="closeModal()"
+                class="px-8 py-3 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold rounded-full shadow-lg shadow-rose-400/30 hover:scale-105 active:scale-95 transition-all text-sm">Lưu
+                Giữ Khoảnh Khắc Này ✨</button>
+        </div>
+    </div>
+
+    <script>
+        /* ================= AUDIO SYSTEM ================= */
+        let audioCtx = null, isMuted = false, bgmInterval = null, isBgmPlaying = false, melodyStep = 0;
+        const pianoSequence = [
+            { freq: 261.63, dur: 1.8, bass: 130.81 }, { freq: 329.63, dur: 1.4 }, { freq: 392.00, dur: 1.4 }, { freq: 493.88, dur: 2.0 },
+            { freq: 220.00, dur: 1.8, bass: 110.00 }, { freq: 329.63, dur: 1.4 }, { freq: 392.00, dur: 1.4 }, { freq: 523.25, dur: 2.0 },
+            { freq: 174.61, dur: 1.8, bass: 87.31 }, { freq: 261.63, dur: 1.4 }, { freq: 329.63, dur: 1.4 }, { freq: 440.00, dur: 2.0 },
+            { freq: 196.00, dur: 1.8, bass: 98.00 }, { freq: 293.66, dur: 1.4 }, { freq: 392.00, dur: 1.4 }, { freq: 329.63, dur: 2.0 }
+        ];
+
+        function initAudio() {
+            if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; audioCtx = new AC(); }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playPianoNote(freq, duration = 1.6, volume = 0.065) {
+            if (isMuted || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const oscMain = audioCtx.createOscillator(), oscHarmonic = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
+            oscMain.type = 'sine'; oscMain.frequency.setValueAtTime(freq, now);
+            oscHarmonic.type = 'triangle'; oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+            const harmonicGain = audioCtx.createGain(); harmonicGain.gain.setValueAtTime(0.15, now);
+            filter.type = 'lowpass'; filter.frequency.setValueAtTime(1100, now); filter.frequency.exponentialRampToValueAtTime(350, now + duration);
+            gain.gain.setValueAtTime(0.0001, now); gain.gain.linearRampToValueAtTime(volume, now + 0.06); gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            oscMain.connect(filter); oscHarmonic.connect(harmonicGain); harmonicGain.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+            oscMain.start(now); oscHarmonic.start(now); oscMain.stop(now + duration); oscHarmonic.stop(now + duration);
+        }
+
+        function startBackgroundMusic() {
+            if (isBgmPlaying) return; initAudio(); isBgmPlaying = true; updateMusicWaveUI();
+            const playStep = () => {
+                if (!isMuted && audioCtx && audioCtx.state === 'running') {
+                    const step = pianoSequence[melodyStep % pianoSequence.length];
+                    playPianoNote(step.freq, step.dur, 0.065);
+                    if (step.bass) playPianoNote(step.bass, 2.6, 0.05);
+                    melodyStep++;
+                }
+            };
+            playStep(); bgmInterval = setInterval(playStep, 680);
+        }
+
+        function updateMusicWaveUI() {
+            const wave = document.getElementById('musicWave'), icon = document.getElementById('soundIcon');
+            if (isMuted) { icon.innerText = '🔇'; wave.classList.add('paused'); }
+            else { icon.innerText = '🔊'; if (isBgmPlaying) wave.classList.remove('paused'); }
+        }
+
+        function playSound(type) {
+            if (isMuted || !audioCtx) return; initAudio(); const now = audioCtx.currentTime;
+            if (type === 'catch') {
+                const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination);
+                o.type = 'sine'; o.frequency.setValueAtTime(659.25, now); o.frequency.exponentialRampToValueAtTime(1318.51, now + 0.25);
+                g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25); o.start(now); o.stop(now + 0.25);
+            } else if (type === 'softTick') {
+                const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination);
+                o.type = 'sine'; o.frequency.setValueAtTime(520 + Math.random() * 80, now);
+                g.gain.setValueAtTime(0.02, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.04); o.start(now); o.stop(now + 0.04);
+            } else if (type === 'celebrate') {
+                [523.25, 659.25, 783.99, 987.77, 1174.66].forEach((freq, idx) => {
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination);
+                    o.type = 'sine'; o.frequency.setValueAtTime(freq, now + idx * 0.12);
+                    g.gain.setValueAtTime(0.14, now + idx * 0.12); g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.8);
+                    o.start(now + idx * 0.12); o.stop(now + idx * 0.12 + 0.8);
+                });
+            }
+        }
+
+        function toggleSound() {
+            isMuted = !isMuted;
+            if (!isMuted && !isBgmPlaying) startBackgroundMusic();
+            else if (!isMuted && audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            updateMusicWaveUI();
+        }
+        document.addEventListener('pointerdown', () => { if (!isMuted && !isBgmPlaying) startBackgroundMusic(); }, { once: true });
+
+        /* ================= CANVAS PARTICLES ================= */
+        const canvas = document.getElementById('bgCanvas'), ctx = canvas.getContext('2d');
+        let particles = [], burstParticles = [], currentMode = 'dark';
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+
+        class AmbientParticle {
+            constructor() { this.reset(true); }
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width; this.y = initial ? Math.random() * canvas.height : -25;
+                this.size = Math.random() * 11 + 8; this.speedY = Math.random() * 0.8 + 0.35;
+                this.swaySpeed = Math.random() * 0.02 + 0.01; this.swayOffset = Math.random() * Math.PI * 2;
+                this.opacity = Math.random() * 0.55 + 0.25; this.rotation = Math.random() * 360;
+                this.rotSpeed = (Math.random() - 0.5) * 1.2; this.symbolIndex = Math.floor(Math.random() * 4);
+            }
+            update() {
+                this.y += this.speedY; this.x += Math.sin(this.y * this.swaySpeed + this.swayOffset) * 0.6;
+                this.rotation += this.rotSpeed; if (this.y > canvas.height + 25) this.reset(false);
+            }
+            draw() {
+                ctx.save(); ctx.translate(this.x, this.y); ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = this.opacity; ctx.font = `${this.size}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                const symbol = currentMode === 'dark' ? ['✨', '💫', '🌸', '💖'][this.symbolIndex] : ['🌸', '🌷', '💖', '✨'][this.symbolIndex];
+                ctx.fillText(symbol, 0, 0); ctx.restore();
+            }
+        }
+
+        class CelebrationParticle {
+            constructor(x, y) {
+                this.x = x; this.y = y; const angle = Math.random() * Math.PI * 2, speed = Math.random() * 6 + 2.5;
+                this.vx = Math.cos(angle) * speed; this.vy = Math.sin(angle) * speed - 3;
+                this.gravity = 0.12; this.drag = 0.97; this.alpha = 1; this.decay = Math.random() * 0.012 + 0.008;
+                this.size = Math.random() * 14 + 12; this.rotation = Math.random() * 360;
+                this.rotSpeed = (Math.random() - 0.5) * 6; this.symbol = ['💖', '🌸', '✨', '💕', '🌷', '🎉'][Math.floor(Math.random() * 6)];
+            }
+            update() { this.vx *= this.drag; this.vy *= this.drag; this.vy += this.gravity; this.x += this.vx; this.y += this.vy; this.rotation += this.rotSpeed; this.alpha -= this.decay; }
+            draw() {
+                if (this.alpha <= 0) return; ctx.save(); ctx.translate(this.x, this.y); ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, this.alpha); ctx.font = `${this.size}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(this.symbol, 0, 0); ctx.restore();
+            }
+        }
+
+        function triggerCelebrationBurst(count = 65) {
+            const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+            for (let i = 0; i < count; i++) burstParticles.push(new CelebrationParticle(cx, cy));
+        }
+        for (let i = 0; i < 32; i++) particles.push(new AmbientParticle());
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                burstParticles[i].update(); burstParticles[i].draw();
+                if (burstParticles[i].alpha <= 0) burstParticles.splice(i, 1);
+            }
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
+
+        /* ================= MINI GAME ================= */
+        let score = 0; const targetScore = 5; let gameTimer = null;
+        const gamePlayArea = document.getElementById('gamePlayArea');
+
+        function startGame() {
+            startBackgroundMusic(); playSound('catch');
+            document.getElementById('gameOverlay').classList.add('hidden');
+            score = 0; updateScoreUI();
+            if (gameTimer) clearInterval(gameTimer);
+            spawnGameItem(); gameTimer = setInterval(spawnGameItem, 700);
+        }
+
+        function spawnGameItem() {
+            if (score >= targetScore) return;
+            const item = document.createElement('div'); item.className = 'game-item text-3xl md:text-4xl';
+            item.innerText = ['🔑', '💖', '💌', '🌸', '✨'][Math.floor(Math.random() * 5)];
+            const maxX = gamePlayArea.clientWidth - 50, maxY = gamePlayArea.clientHeight - 55;
+            item.style.left = `${Math.max(15, Math.floor(Math.random() * maxX))}px`;
+            item.style.top = `${Math.max(55, Math.floor(Math.random() * maxY))}px`;
+            item.style.opacity = '0'; item.style.transition = 'opacity 0.3s ease, transform 0.2s ease';
+            requestAnimationFrame(() => { item.style.opacity = '1'; });
+
+            const catchItem = (e) => {
+                e.preventDefault(); e.stopPropagation(); playSound('catch');
+                const rect = item.getBoundingClientRect();
+                for (let i = 0; i < 6; i++) burstParticles.push(new CelebrationParticle(rect.left + 15, rect.top + 15));
+                item.remove(); score++; updateScoreUI();
+                if (score >= targetScore) { clearInterval(gameTimer); playSound('celebrate'); setTimeout(switchToLightLetterMode, 450); }
+            };
+            item.addEventListener('mousedown', catchItem); item.addEventListener('touchstart', catchItem);
+            gamePlayArea.appendChild(item);
+            setTimeout(() => { if (item.parentNode) { item.style.opacity = '0'; setTimeout(() => item.remove(), 300); } }, 1800);
+        }
+
+        function updateScoreUI() {
+            document.getElementById('scoreText').innerText = `${score} / ${targetScore}`;
+            document.getElementById('gameProgressBar').style.width = `${(score / targetScore) * 100}%`;
+        }
+
+        function unlockLetterDirectly() { startBackgroundMusic(); playSound('catch'); switchToLightLetterMode(); }
+
+        /* ================= CHUYỂN GIAI ĐOẠN THƯ ================= */
+        function switchToLightLetterMode() {
+            currentMode = 'light';
+            document.body.className = 'theme-light min-h-screen flex items-center justify-center p-4 md:p-6 font-sans relative overflow-x-hidden';
+            document.getElementById('soundBtn').className = 'fixed top-4 right-4 z-50 px-3.5 h-10 rounded-full bg-white/80 backdrop-blur-md border border-rose-300 text-rose-500 flex items-center justify-center gap-2 text-xs font-medium shadow-md hover:scale-105 active:scale-95 transition-all';
+            document.getElementById('mainContainer').className = 'w-full max-w-xl letter-paper-card rounded-[2rem] p-6 md:p-9 relative z-10 my-auto transition-all duration-1000 animate-fade-in-up';
+            document.getElementById('stageGame').classList.add('hidden');
+            document.getElementById('stageLetter').classList.remove('hidden');
+            startTypewriter();
+        }
+
+        /* ================= TYPEWRITER & NỘI DUNG THƯ MỚI ================= */
+        const letterText = `Gửi Mỹ Ngọc — cô bạn đặc biệt của tớ ở lớp 9/3,
+
+Năm nay cuối cấp rồi, cả tập thể 9/3 mình ai cũng hối hả ôn thi, bài tập chồng chất cùng biết bao áp lực chuyển cấp đúng không cậu?
+
+Mỹ Ngọc biết không, tớ ngồi bàn đầu dãy kế ô cửa sổ, còn cậu thì ngồi bàn cuối dãy cạnh cửa lớp. Khoảng cách giữa hai bàn tuy xa nhưng ánh mắt tớ lúc nào cũng vô thức hướng về phía đó. Mỗi khi nắng sớm chiếu qua khung cửa sổ chỗ tớ ngồi, tớ lại nhớ đến nụ cười tỏa nắng của cậu ở cuối phòng.
+
+Rồi cả những buổi chiều học thể dục nữa... Tớ thích lắm cái khoảnh khắc được ngắm cậu chạy trên sân trường. Dáng chạy của Mỹ Ngọc sao mà đáng yêu đến thế, nhẹ nhàng và tràn đầy năng lượng. Chỉ cần nhìn thấy cậu vui vẻ như vậy, bao nhiêu mệt mỏi của ngày dài đều tan biến hết.
+
+Tớ viết lá thư này không chỉ để nói rằng tớ thích cậu rất nhiều, mà còn mong được trở thành người đồng hành cùng cậu: cùng học bài, cùng sẻ chia áp lực thi cử và cùng bước vào ngôi trường cấp 3 mơ ước.
+
+Mỹ Ngọc đồng ý làm động lực học tập mỗi ngày của tớ nha? 😉❤️
+
+Thương mến,
+Lộc Shadow (9/3)`;
+
+        let charIdx = 0, typeTimeout = null, isTypingFinished = false;
+        const typeSpeed = 32;
+        const typedEl = document.getElementById('typedText'), scrollBox = document.getElementById('letterScrollBox');
+
+        function startTypewriter() { charIdx = 0; isTypingFinished = false; typedEl.innerText = ""; typeNextChar(); }
+
+        function typeNextChar() {
+            if (isTypingFinished) return;
+            if (charIdx < letterText.length) {
+                const c = letterText.charAt(charIdx); typedEl.innerText += c; charIdx++;
+                scrollBox.scrollTop = scrollBox.scrollHeight;
+                if (c !== ' ' && c !== '\n' && Math.random() < 0.2) playSound('softTick');
+                let delay = typeSpeed;
+                if ('.?!'.includes(c)) delay = 220; else if (c === ',') delay = 110; else if (c === '\n') delay = 160;
+                typeTimeout = setTimeout(typeNextChar, delay);
+            } else onTypewriterComplete();
+        }
+
+        function finishTypewriterImmediately() {
+            if (isTypingFinished) return; clearTimeout(typeTimeout);
+            typedEl.innerText = letterText; scrollBox.scrollTop = scrollBox.scrollHeight; onTypewriterComplete();
+        }
+
+        function onTypewriterComplete() {
+            if (isTypingFinished) return; isTypingFinished = true;
+            document.getElementById('typedCursor').style.display = 'none';
+            document.getElementById('skipTypeBtn').classList.add('hidden');
+            playSound('celebrate'); triggerCelebrationBurst(75);
+            document.getElementById('waxSealBadge').classList.remove('hidden');
+            document.getElementById('surpriseBanner').classList.remove('hidden');
+            const actions = document.getElementById('letterActions');
+            actions.classList.remove('hidden'); actions.classList.add('flex');
+        }
+
+        /* ================= 8 THÔNG ĐIỆP CHÂN THÀNH ================= */
+        let thinkClickCount = 0;
+        const sincereMessages = [
+            "1. Tớ ngồi bàn đầu dãy kế cửa sổ, cậu ngồi bàn cuối dãy cạnh cửa lớp. Xa vậy đấy mà ánh mắt tớ lúc nào cũng vô thức tìm cậu giữa đám đông. 🪟",
+            "2. Những buổi sáng học chính, nắng chiếu qua ô cửa sổ chỗ tớ ngồi ấm áp y như nụ cười của Mỹ Ngọc vậy. Cậu là tia nắng dịu dàng nhất lớp 9/3! ☀️",
+            "3. Tớ thích nhất là buổi chiều học thể dục. Dáng chạy của Mỹ Ngọc sao mà đáng yêu đến thế, nhẹ nhàng và tràn đầy sức sống. Nhìn cậu thôi là tớ quên hết mệt mỏi rồi. 🏃‍♀️💕",
+            "4. Áp lực thi chuyển cấp lớp 9 nhiều lắm, tớ chỉ muốn được cùng cậu chia sẻ bài vở, nhắc nhau cố gắng để cả hai cùng đỗ nguyện vọng 1 thôi. 📚✨",
+            "5. Tớ không cần Mỹ Ngọc trả lời vội đâu, chỉ mong cậu biết rằng ở góc bàn đầu dãy luôn có một người âm thầm dõi theo và cổ vũ cậu mỗi ngày. 🌸",
+            "6. Mỗi lần thấy Mỹ Ngọc cười sau giờ kiểm tra căng thẳng, mọi lo lắng trong tớ đều tan biến. Với tớ, nụ cười của cậu quý giá hơn bất kỳ điểm số nào! 😊💖",
+            "7. Tớ hứa sẽ không làm phiền việc học của cậu đâu, ngược lại sẽ lấy Mỹ Ngọc làm động lực để ngày nào cũng cố gắng tiến bộ hơn. 🌟",
+            "8. Nếu trái tim Mỹ Ngọc đã rung động dù chỉ một chút thôi... thì bấm nút hồng bên cạnh cho tớ cơ hội đồng hành cùng cậu nhé! ❤️🥺"
+        ];
+
+        function handleThinkMore() {
+            playSound('softTick');
+            const msgBox = document.getElementById('sincereMessageBox');
+            const msgText = document.getElementById('sincereMessageText');
+            const msgCount = document.getElementById('sincereMsgCount');
+            const btnAgree = document.getElementById('btnAgree');
+            const btnThink = document.getElementById('btnDodge');
+
+            const currentIndex = thinkClickCount % sincereMessages.length;
+            thinkClickCount++;
+
+            msgBox.classList.remove('hidden', 'animate-fade-in-up');
+            void msgBox.offsetWidth;
+            msgBox.classList.add('animate-fade-in-up');
+            msgCount.innerText = Math.min(thinkClickCount, sincereMessages.length);
+            msgText.innerText = `"${sincereMessages[currentIndex]}"`;
+
+            const scaleFactor = Math.min(1 + thinkClickCount * 0.03, 1.16);
+            btnAgree.style.transform = `scale(${scaleFactor})`;
+
+            if (thinkClickCount < sincereMessages.length) {
+                btnThink.innerText = `Đọc thêm lời nhắn (${thinkClickCount}/${sincereMessages.length}) 💌`;
+            } else {
+                btnThink.innerText = "Tớ hết lời để giấu rồi nè... 🥺";
+            }
+        }
+
+        function handleAgree() {
+            playSound('celebrate'); triggerCelebrationBurst(100);
+            setTimeout(() => triggerCelebrationBurst(60), 300);
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        function closeModal() { playSound('catch'); document.getElementById('successModal').classList.add('hidden'); }
+
+        /* ================= INTRO SPLASH ================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            const introSplash = document.getElementById('introSplash');
+            const introBar = document.getElementById('introProgressBar');
+            requestAnimationFrame(() => { if (introBar) introBar.style.width = '100%'; });
+            setTimeout(() => {
+                if (introSplash) { introSplash.style.opacity = '0'; introSplash.style.pointerEvents = 'none'; setTimeout(() => introSplash.remove(), 1000); }
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>
